@@ -1,4 +1,4 @@
-[Home](https://github.com/apache/royale-asjs/wiki)
+[Home](https://github.com/apache/royale-compiler/wiki)
 
 ## Debug Env. Setup
 - [Eclipse](Eclipse-Setup)
