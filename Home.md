@@ -6,4 +6,4 @@ The code is based on the ActionScript Compiler 2.0 donated to Apache by Adobe.  
 
 To learn how to use the compiler, see [Compiler User Guide](User-Guide)
 
-To learn how to write code for the compiler, start with [Eclipse Setup](Eclipse-Setup)
+To learn how to write code for the compiler, start with [Compiler Developer Guide](Developer Guide)
