@@ -21,7 +21,7 @@ These next 4 are the main projects for the compiler.
 The rest of the projects don't get touched too often.
 * **compiler-test-utils** - This project contains utilities for testing.  It abstracts the differences between where Maven and Ant like to put output files and lets you setup variables that point to other dependencies.
 * **swfutils** - These are classes copied from the Flex SDK used by debugger and flex-compiler-oem projects to parse SWFs.  These are unlikely to ever be modified.
-* **debugger** - The command-line debugger.  Many IDEs use the debugger underneath a graphical user interface.
+* **debugger** - The command-line SWF debugger.  Many IDEs use the debugger underneath a graphical user interface.
 * **flex-compiler-oem** - This code is used to integrate the compiler with Adobe Flash Builder.  Other IDEs might use it as well.
 * **royale-ant-tasks** - The Apache Ant integration project.
 * **royale-maven-plugin** - The Apache Maven integration project.
