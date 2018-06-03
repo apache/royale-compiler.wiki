@@ -37,7 +37,7 @@ Add the "bin" folder from wherever you install it to your environment's PATH var
 Create a new ANT_HOME environment variable that points to the folder containing the unzipped files.
 
 D. Adobe AIR SDK (Only required for SWF output)
-Get a recent Adobe AIR SDK for Windows or Mac.  Unzip it somewhere.  Note that there are two types of AIR SDKs for each platform and the default type does not work well with Flex so use the links provided or make sure you select the Flex-compatible versions on the Adobe site.
+Get a recent Adobe AIR SDK for Windows or Mac.  Unzip it somewhere.  Note that there are two types of AIR SDKs for each platform and the default type does not work well with Flex and Royale so use the links provided or make sure you select the Flex-compatible versions on the Adobe site.
 Create a new AIR_HOME environment variable that points to the folder containing the unzipped files.
 
 E. Adobe Flash Player playerglobal.swc (Only required for SWF output)
@@ -72,18 +72,23 @@ We are using Eclipse Helios for Java 1.6 compatibility because at least one of t
 
 ### Run/Debug Configurations
 
-The run/debug configuration for building a Royale SWF in Eclipse needs the following settings (Assuming the path to the royale-asjs repo is /Users/myusername/git/apache/royale/royale-asjs):
+The run/debug configuration for building a Royale application in Eclipse needs the following settings (Assuming the path to the royale-asjs repo is /Users/myusername/git/apache/royale/royale-asjs):
+
+Project:
+
+`compiler-jx`
+
+Main Class:
+
+`org.apache.royale.compiler.clients.MXMLJSC`
 
 Program Arguments:
  
-+royalelib="/Users/myusername/git/apache/royale/royale-asjs/frameworks" -debug /Users/myusername/git/apache/royale/royale-asjs/examples/royale/DataBindingExample/src/DataBindingExample.mxml
+`+royalelib="/Users/myusername/git/apache/royale/royale-asjs/frameworks" +configname=royale -debug /Users/myusername/git/apache/royale/royale-asjs/examples/royale/DataBindingExample/src/DataBindingExample.mxml`
  
 VM Arguments:
  
--Xmx384m -Dsun.io.useCanonCaches=false -Droyalecompiler="/Users/myusername/git/apache/royale/royale-compiler/compiler" -Droyalelib="/Users/myusername/git/apache/royale/royale-asjs/frameworks"
+`-Xmx384m -Dsun.io.useCanonCaches=false -Droyalelib="/Users/myusername/git/apache/royale/royale-asjs/frameworks"`
  
-And the environment variables:
+And the environment variables (Only required for SWF Output):
 PLAYERGLOBAL_HOME points to the folder containing versions of playerglobal.swc as specified above.  Thus, if you followed the instructions above on a Mac, you would set the variable to: /Users/myusername/adobe/flashplayer
-For cross-compiling with Royale Compiler the Program Arguments are:
- 
-+royalelib="/Users/myusername/git/apache/royale/royale-asjs/frameworks" -debug /Users/myusername/git/apache/royale/royale-asjs/examples/royale/DataBindingExample/src/DataBindingExample.mxml
