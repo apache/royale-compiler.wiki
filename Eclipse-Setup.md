@@ -8,12 +8,13 @@ This is the setup for developers working with the source code in Eclipse. If you
 
 First you will need the following prerequisites:
 
-A. Git
+**A. Git**\
 Git is a source code management application.  Some computers come with Git installed.  To find out if you have Git installed run
  
 git --version
  
 Git should print out its version if it is already installed.  If not, install Git for your platform from here: http://git-scm.com/downloads.  Many folks prefer GUI versions of Git, which is fine as long as there is a command-line version as well.  Add Git to your PATH environment variable.
+
 Downloading and Building the Source
 
 Get the source code from Apache Git via
@@ -22,7 +23,7 @@ git clone https://git-wip-us.apache.org/repos/asf/royale-compiler royale-compile
 cd royale-compiler
 git checkout develop
 
-B. Java SE JDK 1.7 or later
+**B. Java SE JDK 1.7 or later**\
 Some computers come with Java installed, but not only do you need a Java runtime (JRE) you need a Java Development Kit (JDK).  To find out if you have a JDK installed run
  
 `javac -version`
@@ -31,12 +32,13 @@ The Java Compiler (javac) should print out its version if its already installed.
 Add the "bin" folder from wherever you installed it to your environment's PATH variable. 
 Create a new JAVA_HOME environment variable that points to the folder containing unzipped files.
 
-C. Apache Ant
+**C. Apache Ant**\
 Get Apache Ant from https://ant.apache.org/bindownload.cgi.  Unzip it somewhere.
 Add the "bin" folder from wherever you install it to your environment's PATH variable.
 Create a new ANT_HOME environment variable that points to the folder containing the unzipped files.
 
 D. Google Closure Library
+The Google Closure Library is required to actually make production versions and run debug or production applications.  You can check this file: https://github.com/apache/royale-asjs/blob/develop/frameworks/downloads.xml and search for "gcl-download" to see which version is currently being used.  You can use the "subset-goog" Ant target in the above downloads.xml file to remove files that aren't being used and speed up compile time a bit.
 
 E. Adobe AIR SDK (Only required for SWF output)
 Get a recent Adobe AIR SDK for Windows or Mac.  Unzip it somewhere.  Note that there are two types of AIR SDKs for each platform and the default type does not work well with Flex and Royale so use the links provided or make sure you select the Flex-compatible versions on the Adobe site.
@@ -70,7 +72,7 @@ All of these projects should be at the top-level of the royale-compiler repo.  T
 
 ## Using Eclipse
 
-We are using Eclipse Helios for Java 1.6 compatibility because at least one of the jars (flex-oem-compiler) needs to be 1.6 compatible to work with Flash Builder.  
+We are using Eclipse Helios for Java 1.6 compatibility because at least one of the jars (flex-compiler-oem) needs to be 1.6 compatible to work with Flash Builder.  
 
 ### Run/Debug Configurations
 
@@ -86,11 +88,11 @@ Main Class:
 
 Program Arguments:
  
-`+royalelib="/Users/myusername/git/apache/royale/royale-asjs/frameworks" +configname=royale -debug /Users/myusername/git/apache/royale/royale-asjs/examples/royale/DataBindingExample/src/DataBindingExample.mxml`
+`+royalelib="/Users/myusername/git/apache/royale/royale-asjs/frameworks" +configname=royale -debug -closure-lib=<path to Google Closure Library> /Users/myusername/git/apache/royale/royale-asjs/examples/royale/DataBindingExample/src/DataBindingExample.mxml`
  
 VM Arguments:
  
 `-Xmx384m -Dsun.io.useCanonCaches=false -Droyalelib="/Users/myusername/git/apache/royale/royale-asjs/frameworks"`
  
 And the environment variables (Only required for SWF Output):
-PLAYERGLOBAL_HOME points to the folder containing versions of playerglobal.swc as specified above.  Thus, if you followed the instructions above on a Mac, you would set the variable to: /Users/myusername/adobe/flashplayer
+PLAYERGLOBAL_HOME points to the folder containing versions of playerglobal.swc as specified above.  Thus, if you followed the instructions above on a Mac, you would set the variable to: /Users/myusername/adobe/flashplayer.
