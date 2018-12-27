@@ -23,7 +23,7 @@ git clone https://git-wip-us.apache.org/repos/asf/royale-compiler royale-compile
 cd royale-compiler
 git checkout develop
 
-**B. Java SE JDK 1.7 or later**\
+**B. Java SE JDK 1.8**\
 Some computers come with Java installed, but not only do you need a Java runtime (JRE) you need a Java Development Kit (JDK).  To find out if you have a JDK installed run
  
 `javac -version`
@@ -72,7 +72,7 @@ All of these projects should be at the top-level of the royale-compiler repo.  T
 
 ## Using Eclipse
 
-We are using Eclipse Helios for Java 1.6 compatibility because at least one of the jars (flex-compiler-oem) needs to be 1.6 compatible to work with Flash Builder.  
+We are using Eclipse 20181210 for Java 1.8 compatibility.  In theory, any version of Eclipse that supports Java 1.8 should work.
 
 ### Run/Debug Configurations
 
